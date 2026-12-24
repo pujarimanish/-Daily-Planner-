@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Daily Planner</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg,#10152d,#38246b);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    background: #1b2240;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px #0008;
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #a99aff;
+}
+
+.login-box p {
+    text-align: center;
+    color: #b8bdd5;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #414b70;
+    border-radius: 10px;
+    background: #111832;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #7865ed;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 3px;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.message {
+    color: #ff8585;
+    font-size: 13px;
+}
+
+.dashboard {
+    max-width: 750px;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    color: #a99aff;
+}
+
+.logout {
+    background: #e34d68;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#5145cd,#a052c7);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #1b2240;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #b8aaff;
+}
+
+.add-area {
+    display: flex;
+    gap: 8px;
+}
+
+.add-area input {
+    flex: 1;
+    min-width: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    background: #293252;
+    padding: 13px;
+    border-radius: 10px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.task-text {
+    flex: 1;
+}
+
+.done {
+    text-decoration: line-through;
+    color: #8bd8a4;
+}
+
+.delete {
+    background: #e34d68;
+    padding: 8px 10px;
+}
+
+.progress-bg {
+    height: 13px;
+    background: #303958;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #8b78ff;
+    transition: width .3s;
+}
+
+.small {
+    color: #aeb6d2;
+    font-size: 13px;
+}
+
+.reminder-message {
+    background: #293252;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.reminder-btn {
+    background: #e6a23c;
+    color: #171717;
+    width: 100%;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="login-page">
+
+    <div class="login-box">
+
+        <h1>📚 Daily Planner</h1>
+
+        <p>Welcome Back! Login to continue.</p>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter Username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+        >
+
+        <button class="login-btn" onclick="login()">
+            Login →
+        </button>
+
+        <p id="loginMessage" class="message"></p>
+
+        <p class="small">
+            Demo Username: student <br>
+            Demo Password: 1234
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN DASHBOARD -->
+
+<section id="dashboard" class="dashboard hidden">
+
+    <div class="header">
+
+        <h2>✨ My Planner</h2>
+
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <div class="welcome">
+
+        <h1>Hello, Student! 👋</h1>
+
+        <p>Plan your day. Achieve your goals.</p>
+
+        <p id="clock"></p>
+
+    </div>
+
+
+    <!-- ADD TASK -->
+
+    <div class="card">
+
+        <h3>➕ Add New Task</h3>
+
+        <div class="add-area">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your task..."
+            >
+
+            <button onclick="addTask()">Add</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK LIST -->
+
+    <div class="card">
+
+        <h3>📋 My Tasks</h3>
+
+        <ul id="taskList"></ul>
+
+        <p id="emptyMessage" class="small">
+            No tasks yet. Add your first task!
+        </p>
+
+    </div>
+
+
+    <!-- DAILY PROGRESS -->
+
+    <div class="card">
+
+        <h3>📊 Daily Progress</h3>
+
+        <div class="progress-bg">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <p id="progressText">0% Completed</p>
+
+    </div>
+
+
+    <!-- DAILY REMINDER -->
+
+    <div class="card">
+
+        <h3>🔔 Daily Reminder</h3>
+
+        <p class="small">
+            Check whether you have any incomplete tasks.
+        </p>
+
+        <button
+            class="reminder-btn"
+            onclick="checkReminder()"
+        >
+            🔔 Check Reminder
+        </button>
+
+        <div
+            id="reminderMessage"
+            class="reminder-message hidden"
+        ></div>
+
+    </div>
+
+
+    <p class="small" style="text-align:center">
+        Made with ❤️ | Daily Planner
+    </p>
+
+</section>
+
+
+<script>
+
+// DEMO LOGIN DETAILS
+
+const correctUsername = "student";
+const correctPassword = "1234";
+
+
+// LOGIN FUNCTION
+
+function login() {
+
+    let user = document.getElementById("username").value.trim();
+
+    let pass = document.getElementById("password").value;
+
+    if (
+        user === correctUsername &&
+        pass === correctPassword
+    ) {
+
+        localStorage.setItem("isLoggedIn", "true");
+
+        document.getElementById("loginMessage").textContent = "";
+
+        showDashboard();
+
+    } else {
+
+        document.getElementById("loginMessage")
+        .textContent = "Incorrect Username or Password!";
+
+    }
+
+}
+
+
+// SHOW DASHBOARD
+
+function showDashboard() {
+
+    document.getElementById("loginPage")
+    .classList.add("hidden");
+
+    document.getElementById("dashboard")
+    .classList.remove("hidden");
+
+    showTasks();
+
+}
+
+
+// LOGOUT FUNCTION
+
+function logout() {
+
+    localStorage.removeItem("isLoggedIn");
+
+    document.getElementById("dashboard")
+    .classList.add("hidden");
+
+    document.getElementById("loginPage")
+    .classList.remove("hidden");
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("username").value = "";
+
+}
+
+
+// LOAD SAVED TASKS
+
+let tasks = JSON.parse(
+    localStorage.getItem("myTasks")
+) || [];
+
+
+// SUPPORT OLD TASK FORMAT
+
+tasks = tasks.map(function(task) {
+
+    if (typeof task === "string") {
+
+        return {
+            text: task,
+            completed: false
+        };
+
+    }
+
+    return {
+        text: task.text,
+        completed: !!task.completed
+    };
+
+});
+
+
+// SAVE TASKS
+
+function saveTasks() {
+
+    localStorage.setItem(
+        "myTasks",
+        JSON.stringify(tasks)
+    );
+
+}
+
+
+// ADD TASK
+
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+
+    let value = input.value.trim();
+
+    if (value === "") {
+
+        alert("Please enter a task!");
+
+        return;
+
+    }
+
+    tasks.push({
+
+        text: value,
+
+        completed: false
+
+    });
+
+    input.value = "";
+
+    saveTasks();
+
+    showTasks();
+
+}
+
+
+// DISPLAY TASKS
+
+function showTasks() {
+
+    let list = document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    tasks.forEach(function(task, index) {
+
+        let li = document.createElement("li");
+
+        let checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.checked = task.completed;
+
+        checkbox.style.width = "20px";
+
+        checkbox.style.margin = "0";
+
+        checkbox.onchange = function() {
+
+            tasks[index].completed = checkbox.checked;
+
+            saveTasks();
+
+            showTasks();
+
+        };
+
+        let span = document.createElement("span");
+
+        span.className = "task-text";
+
+        span.textContent = task.text;
+
+        if (task.completed) {
+
+            span.classList.add("done");
+
+        }
+
+        let del = document.createElement("button");
+
+        del.textContent = "Delete";
+
+        del.className = "delete";
+
+        del.onclick = function() {
+
+            tasks.splice(index, 1);
+
+            saveTasks();
+
+            showTasks();
+
+        };
+
+        li.appendChild(checkbox);
+
+        li.appendChild(span);
+
+        li.appendChild(del);
+
+        list.appendChild(li);
+
+    });
+
+    document.getElementById("emptyMessage")
+    .classList.toggle("hidden", tasks.length > 0);
+
+    updateProgress();
+
+}
+
+
+// UPDATE PROGRESS
+
+function updateProgress() {
+
+    let total = tasks.length;
+
+    let completed = tasks.filter(
+        task => task.completed
+    ).length;
+
+    let percent = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("progressBar")
+    .style.width = percent + "%";
+
+    document.getElementById("progressText")
+    .textContent =
+        percent + "% Completed (" +
+        completed + "/" + total + " Tasks)";
+
+}
+
+
+// DAILY REMINDER FUNCTION
+
+function checkReminder() {
+
+    let incomplete = tasks.filter(
+        task => !task.completed
+    );
+
+    let message = document.getElementById(
+        "reminderMessage"
+    );
+
+    message.classList.remove("hidden");
+
+    if (incomplete.length > 0) {
+
+        message.textContent =
+            "⚠️ आपने आज " +
+            incomplete.length +
+            " Tasks अधूरे छोड़े हैं। कृपया उन्हें पूरा करें!";
+
+        alert(
+            "🔔 Daily Reminder!\n\n" +
+            "आपने आज के कुछ Tasks अधूरे छोड़े हैं।"
+        );
+
+    } else {
+
+        message.textContent =
+            "🎉 Congratulations! सभी Tasks पूरे हो गए हैं।";
+
+        alert(
+            "Great Job!\n\n" +
+            "आपका कोई भी Task अधूरा नहीं है!"
+        );
+
+    }
+
+}
+
+
+// DATE AND TIME
+
+function updateClock() {
+
+    document.getElementById("clock")
+    .textContent = new Date().toLocaleString("en-IN");
+
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+
+
+// CHECK LOGIN SESSION
+
+if (
+    localStorage.getItem("isLoggedIn") === "true"
+) {
+
+    showDashboard();
+
+}
+
+</script>
+
+</body>
+</html>
